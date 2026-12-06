@@ -23,3 +23,8 @@ media/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Build and deployment
+build/
+dist/
+*.log

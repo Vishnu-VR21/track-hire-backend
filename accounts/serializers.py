@@ -66,24 +66,26 @@ class LoginSerializer(serializers.Serializer):
         trim_whitespace=False,
     )
 
-    def validate(self, attrs):
-        username = attrs.get("username")
-        password = attrs.get("password")
 
-        user = authenticate(
-            username=username,
-            password=password,
-        )
+class UserProfileSerializer(serializers.ModelSerializer):
 
-        if not user:
-            raise serializers.ValidationError(
-                "Invalid username or password."
-            )
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "date_joined",
+            "is_staff",
+            "is_superuser",
+        ]
 
-        if not user.is_active:
-            raise serializers.ValidationError(
-                "This account is inactive."
-            )
-
-        attrs["user"] = user
-        return attrs
+        read_only_fields = [
+            "id",
+            "email",
+            "date_joined",
+            "is_staff",
+            "is_superuser",
+        ]
