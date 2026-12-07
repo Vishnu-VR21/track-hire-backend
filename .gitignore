@@ -28,3 +28,15 @@ htmlcov/
 build/
 dist/
 *.log
+
+# Local-only test files
+accounts/tests.py
+accounts/test_account_deletion.py
+accounts/test_account_lifecycle.py
+accounts/test_activity_tracking.py
+
+applications/tests/
+
+notifications/tests.py
+notifications/test_feedback.py
+notifications/test_announcements.py
